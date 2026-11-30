@@ -1,0 +1,852 @@
+/* ==========================================================================
+   Theme 1 & 2: Kailash Pastel Sky (rudra-weds-gauri Reference Architecture)
+   ========================================================================== */
+
+:root {
+  --maroon: #7A1830;
+  --maroon-deep: #5B1022;
+  --ink: #2B1B1E;
+  --ink-soft: #5C4448;
+  --gold: #C89B3C;
+  --gold-soft: rgba(200, 155, 60, 0.45);
+  --parchment: #FDFBF4;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--ink);
+  background: #F6ECEE;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Continuous Pastel Sky Backdrop */
+.fixed-scene-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  background: #FAF2F0;
+}
+
+.sky-backdrop {
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  background: url('../assets/image-2ecz7p.jpg') center / cover no-repeat;
+  box-shadow: 0 0 60px rgba(43, 27, 30, 0.08);
+}
+
+#petals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Intro Gate (No Box — Hand & Foot Directly on Pastel Sky)
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 24px 20px 44px;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 0.7s ease;
+}
+
+.intro-sky-layer {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/image-2ecz7p.jpg') center / cover no-repeat;
+  z-index: 0;
+}
+
+.intro-bride-foot {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  width: min(64vw, 290px);
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.intro-groom-hand {
+  position: absolute;
+  top: 34%;
+  left: -14px;
+  width: min(74vw, 340px);
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.intro-art-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 22px rgba(43, 27, 30, 0.16));
+}
+
+.intro-typography {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  width: 100%;
+}
+
+.intro-mantra {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  line-height: 1.35;
+  color: var(--maroon);
+  margin-bottom: 6px;
+}
+
+.intro-script-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.65rem;
+  font-weight: 400;
+  color: var(--maroon);
+  line-height: 1.15;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.7);
+}
+
+.intro-tap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(43, 27, 30, 0.76);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.intro-overlay.is-opening .intro-bride-foot {
+  transform: translate(55%, -35%) scale(0.92);
+  opacity: 0;
+}
+
+.intro-overlay.is-opening .intro-groom-hand {
+  transform: translate(-55%, 10%) scale(0.92);
+  opacity: 0;
+}
+
+.intro-overlay.opened {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Main Centered Mobile Column (480px)
+   ========================================================================== */
+.card-container {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  margin: 0 auto;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.card-container.is-revealed {
+  opacity: 1;
+}
+
+/* 1. Full-Bleed Kailash Hero */
+.kailash-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.kailash-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.kailash-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
+.kailash-hero-top {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 46px 22px 18px;
+  background: linear-gradient(180deg, rgba(248, 240, 244, 0.82) 0%, rgba(248, 240, 244, 0.35) 75%, transparent 100%);
+}
+
+.shloka-heading {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 0.92rem;
+  color: var(--maroon);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.hero-grace-sub {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.hero-cordially {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.hero-script-couple {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.9rem;
+  font-weight: 400;
+  color: var(--maroon);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.hero-date-line {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.hero-city-line {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.hero-scroll-pill {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(43, 27, 30, 0.72);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+}
+
+/* Sky Sections (Transparent over Pastel Sky) */
+.sky-section {
+  padding: 46px 24px;
+  text-align: center;
+}
+
+.om-symbol {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 1.8rem;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.family-prose {
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 360px;
+  margin: 0 auto 22px;
+}
+
+.family-block { margin: 10px 0; }
+
+.family-script-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.35rem;
+  font-weight: 400;
+  color: var(--maroon);
+}
+
+.family-relation {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.family-with {
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--maroon);
+  margin: 8px 0;
+}
+
+.section-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.section-script-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.75rem;
+  font-weight: 400;
+  color: var(--maroon);
+  margin-bottom: 20px;
+}
+
+/* Scratch Card */
+.scratch-container {
+  position: relative;
+  width: 280px;
+  height: 175px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  background: rgba(253, 251, 244, 0.94);
+  box-shadow: 0 12px 30px rgba(43, 27, 30, 0.12);
+}
+
+.scratch-revealed-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.revealed-day { font-family: 'Montserrat', sans-serif; font-size: 0.68rem; letter-spacing: 2.5px; color: var(--ink-soft); font-weight: 600; }
+.revealed-day-num { font-size: 2.8rem; color: var(--maroon); line-height: 1; font-weight: 700; }
+.revealed-month-year { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; letter-spacing: 2px; font-weight: 600; margin-top: 4px; }
+.revealed-location { font-style: italic; font-size: 0.95rem; color: var(--ink-soft); margin-top: 4px; }
+
+.scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; transition: opacity 0.45s ease; }
+.scratch-canvas.is-cleared { opacity: 0; pointer-events: none; }
+.scratch-reveal-btn { background: none; border: none; color: var(--maroon); font-family: 'Montserrat', sans-serif; font-size: 0.76rem; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* Countdown (Frosted White Tiles) */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 360px;
+  margin: 0 auto 14px;
+}
+
+.countdown-tile {
+  padding: 14px 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 155, 60, 0.35);
+  box-shadow: 0 8px 20px rgba(43, 27, 30, 0.08);
+}
+
+.countdown-digit { display: block; font-size: 1.85rem; font-weight: 700; color: var(--maroon); line-height: 1.1; }
+.countdown-label { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.58rem; letter-spacing: 1.2px; color: var(--ink-soft); margin-top: 4px; }
+.countdown-sub { font-style: italic; font-size: 1rem; color: var(--ink-soft); }
+
+/* ==========================================================================
+   Celebrations: Alternating Gold-Dotted Cards & Floral Arch Cards
+   ========================================================================== */
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.event-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Gold-Dotted Rectangle Card */
+.event-card-rect {
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 24px 36px;
+  background: var(--parchment);
+  border: 2px solid var(--gold);
+  box-shadow: 0 12px 30px rgba(43, 27, 30, 0.1);
+  position: relative;
+}
+
+.event-card-rect::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 2px dotted var(--gold);
+  pointer-events: none;
+}
+
+/* Scalloped Jasmine-Rose Arch Card (using image-fh6gcc.jpg) */
+.event-card-arch {
+  width: 100%;
+  max-width: 340px;
+  min-height: 460px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 110px 34px 72px;
+}
+
+.event-arch-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.event-card-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.event-script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.55rem;
+  font-weight: 400;
+  color: var(--maroon);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.event-tagline {
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.arch-mini-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 130px;
+  margin: 0 auto 10px;
+  color: var(--gold);
+  font-size: 0.72rem;
+}
+
+.arch-mini-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Scroll-Linked Descending Corner Garlands */
+.corner-scroll-asset {
+  position: fixed;
+  top: 0;
+  width: 74px;
+  pointer-events: none;
+  z-index: 42;
+  opacity: 0.85;
+  transition: transform 0.1s linear;
+}
+.corner-scroll-left { left: max(0px, calc(50% - 240px)); }
+.corner-scroll-right { right: max(0px, calc(50% - 240px)); }
+
+.event-day-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--maroon);
+}
+
+.event-day-num {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.event-month-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: var(--maroon);
+  margin-bottom: 12px;
+}
+
+.event-venue-name { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+.event-venue-addr { font-size: 0.96rem; color: var(--ink-soft); margin-bottom: 8px; }
+.event-dress { font-style: italic; font-size: 0.96rem; color: var(--maroon); }
+
+.event-pills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pill-btn-dark { background: var(--maroon); color: #FFFFFF; border: 1px solid var(--maroon); }
+.pill-btn-outline { background: rgba(255, 255, 255, 0.75); color: var(--ink); border: 1px solid rgba(43, 27, 30, 0.25); }
+
+/* Blessings & Contacts */
+.blessings-box { margin-bottom: 18px; }
+.bless-btn { padding: 11px 24px; font-size: 0.78rem; margin-bottom: 8px; }
+.blessing-counter-text { font-family: 'Montserrat', sans-serif; font-size: 0.74rem; color: var(--ink-soft); }
+.blessing-toast { display: none; margin-top: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.74rem; color: var(--maroon); font-weight: 600; }
+.blessing-toast.is-visible { display: block; }
+
+.celebration-actions-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.rsvp-contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  padding: 14px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--gold-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-title { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; letter-spacing: 1px; color: var(--gold); font-weight: 600; }
+.contact-name { font-size: 0.96rem; color: var(--ink); }
+.btn-tel-pill { font-family: 'Montserrat', sans-serif; font-size: 0.68rem; color: var(--maroon); text-decoration: none; font-weight: 600; }
+
+/* Footer with Hand & Foot Arch Composition */
+.sky-footer {
+  padding: 20px 24px 70px;
+  text-align: center;
+}
+
+.footer-arch-art {
+  position: relative;
+  height: 210px;
+  max-width: 340px;
+  margin: 0 auto 14px;
+  overflow: hidden;
+  border-radius: 170px 170px 18px 18px;
+  border: 1.5px solid rgba(200, 155, 60, 0.45);
+  background: url('../assets/image-2ecz7p.jpg') center / cover no-repeat;
+}
+
+.footer-foot-img {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 58%;
+}
+
+.footer-hand-img {
+  position: absolute;
+  bottom: -6px;
+  left: -8px;
+  width: 72%;
+}
+
+.footer-blessing { font-style: italic; font-size: 1.1rem; color: var(--ink); margin-bottom: 8px; }
+.footer-script-names { font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: var(--maroon); }
+.footer-hashtag { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 2px; color: var(--ink-soft); margin: 6px 0; font-weight: 600; }
+.footer-credit { font-family: 'Montserrat', sans-serif; font-size: 0.58rem; letter-spacing: 2px; color: var(--ink-soft); }
+
+/* Floating White Circular Equalizer */
+.music-equalizer-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(43, 27, 30, 0.15);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.music-equalizer-pill.is-visible { opacity: 1; pointer-events: auto; }
+.equalizer-bars { display: flex; align-items: flex-end; gap: 3px; height: 15px; }
+.equalizer-bars .bar { width: 3px; height: 6px; background: var(--ink); border-radius: 2px; }
+
+/* ==========================================================================
+   Polaroid Couple Photo Gallery ("BIG DAY")
+   ========================================================================== */
+#gallery-section,
+.gallery-section {
+  position: relative;
+  z-index: 2;
+  padding: 20px 20px 30px;
+  text-align: center;
+}
+
+.gallery-header-group {
+  margin-bottom: 14px;
+}
+
+.gallery-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--maroon);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.gold-diamond-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 170px;
+  margin: 0 auto 14px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-diamond {
+  color: var(--gold);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.polaroid-carousel-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.gallery-nav-btn {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--gold);
+  color: var(--maroon);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(83, 29, 40, 0.22);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.gallery-nav-btn:hover,
+.gallery-nav-btn:active {
+  background: var(--maroon);
+  color: #FFFFFF;
+  border-color: var(--maroon);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 6px 18px rgba(83, 29, 40, 0.32);
+}
+
+.gallery-nav-btn.prev-btn { left: -14px; }
+.gallery-nav-btn.next-btn { right: -14px; }
+
+#polaroid-carousel,
+.polaroid-carousel {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 8px;
+  cursor: grab;
+}
+
+#polaroid-carousel:active,
+.polaroid-carousel:active {
+  cursor: grabbing;
+}
+
+#polaroid-track,
+.polaroid-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  width: 100%;
+}
+
+.polaroid-item {
+  min-width: 100%;
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  padding: 10px 4px 18px;
+}
+
+.polaroid-frame {
+  background: #FFFFFF;
+  padding: 12px 12px 24px;
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(83, 29, 40, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  position: relative;
+  text-align: center;
+}
+
+.polaroid-frame.tilt-left { transform: rotate(-1.8deg); }
+.polaroid-frame.tilt-right { transform: rotate(1.8deg); }
+.polaroid-frame:hover { transform: rotate(0deg) scale(1.02); }
+
+.polaroid-photo-box {
+  width: 250px;
+  height: 270px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #FAF7F2;
+  border: 1px solid rgba(200, 155, 60, 0.25);
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.polaroid-frame:hover .polaroid-img {
+  transform: scale(1.04);
+}
+
+.polaroid-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.55rem;
+  color: var(--maroon);
+  line-height: 1.2;
+  margin-top: 10px;
+  text-align: center;
+}
+
+#gallery-dots,
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gallery-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  transition: all 0.25s ease;
+  touch-action: manipulation;
+}
+
+.gallery-dot.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  transform: scale(1.2);
+  box-shadow: 0 0 6px rgba(83, 29, 40, 0.35);
+}
+
+@media (max-width: 380px) {
+  .polaroid-photo-box {
+    width: 226px;
+    height: 246px;
+  }
+}

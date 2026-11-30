@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Gaurav &amp; Dnyaneshwari — Kailash &amp; Moments Edition | 20 February 2027</title>
+  <meta name="description" content="Together with their families, Gaurav Jagtap and Dnyaneshwari Dhaktode warmly invite you to celebrate their wedding on 19–20 February 2027.">
+  <meta name="theme-color" content="#7A1830">
+  <meta property="og:image" content="assets/opengraph-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/theme2.css">
+</head>
+<body>
+
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <audio id="wedding-audio" loop preload="auto" playsinline>
+    <source src="assets/piya-ghar-aavenge.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="fixed-scene-frame" aria-hidden="true">
+    <div class="sky-backdrop theme2-sky"></div>
+  </div>
+
+  <!-- Scroll-Linked Descending Corner Floral Garlands -->
+  <svg class="corner-scroll-asset corner-scroll-left" viewBox="0 0 80 140" aria-hidden="true">
+    <path d="M12 0 Q20 45 14 95" fill="none" stroke="#C89B3C" stroke-width="1.5"/>
+    <circle cx="15" cy="28" r="5" fill="#F4A2B8"/><circle cx="18" cy="54" r="4" fill="#FFFFFF" stroke="#C89B3C" stroke-width="0.8"/>
+    <circle cx="15" cy="80" r="5" fill="#E57A96"/><circle cx="14" cy="100" r="3" fill="#C89B3C"/>
+  </svg>
+  <svg class="corner-scroll-asset corner-scroll-right" viewBox="0 0 80 140" aria-hidden="true">
+    <path d="M68 0 Q60 45 66 95" fill="none" stroke="#C89B3C" stroke-width="1.5"/>
+    <circle cx="65" cy="28" r="5" fill="#F4A2B8"/><circle cx="62" cy="54" r="4" fill="#FFFFFF" stroke="#C89B3C" stroke-width="0.8"/>
+    <circle cx="65" cy="80" r="5" fill="#E57A96"/><circle cx="66" cy="100" r="3" fill="#C89B3C"/>
+  </svg>
+
+  <button id="music-toggle" class="music-equalizer-pill" aria-label="Toggle background music" title="Pause / Play music">
+    <span class="equalizer-bars" aria-hidden="true">
+      <span class="bar bar-1"></span><span class="bar bar-2"></span><span class="bar bar-3"></span><span class="bar bar-4"></span>
+    </span>
+  </button>
+
+  <!-- Intro Gate -->
+  <section id="intro-overlay" class="intro-overlay" aria-label="Wedding Invitation Gate">
+    <div class="intro-sky-layer theme2-sky"></div>
+    <div class="intro-bride-foot" aria-hidden="true">
+      <img src="assets/image-1jaxjx.jpg" alt="" class="intro-art-img">
+    </div>
+    <div class="intro-groom-hand" aria-hidden="true">
+      <img src="assets/hand-garland.png" alt="" class="intro-art-img">
+    </div>
+    <div class="intro-typography">
+      <p class="intro-mantra">WRITTEN BY DESTINY,<br>BLESSED BY MAHADEV</p>
+      <h1 class="intro-script-names">Gaurav <span class="amp">&amp;</span> Dnyaneshwari</h1>
+      <button id="seal-button" class="intro-tap-pill" type="button" aria-label="Tap anywhere to open">
+        <span aria-hidden="true">👆</span> Tap anywhere to open
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Centered Mobile Column -->
+  <main id="card-container" class="card-container" role="main">
+
+    <header id="hero-section" class="kailash-hero">
+      <div class="kailash-hero-top">
+        <p class="shloka-heading" lang="sa">॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥</p>
+        <p class="hero-grace-sub">With the divine grace of Lord Ganesha</p>
+        <p class="hero-cordially">WE CORDIALLY INVITE YOU TO THE WEDDING OF</p>
+        <h2 class="hero-script-couple">Gaurav <span class="amp">&amp;</span> Dnyaneshwari</h2>
+        <p class="hero-date-line">SATURDAY · 20 FEBRUARY 2027</p>
+        <p class="hero-city-line">Amarapur, Shevgaon, Maharashtra</p>
+      </div>
+      <div class="kailash-hero-art">
+        <img src="assets/image-21jgeh.jpg" alt="Shiva and Parvati seated on Mount Kailash" class="kailash-hero-img">
+      </div>
+      <a href="#family-section" id="scroll-prompt-btn" class="hero-scroll-pill">
+        <span>Scroll to see more</span> <span aria-hidden="true">⌄</span>
+      </a>
+    </header>
+
+    <section id="family-section" class="sky-section family-section reveal-on-scroll fade-up">
+      <div class="om-symbol" aria-hidden="true">ॐ</div>
+      <p class="family-prose">The Jagtap &amp; Dhaktode families request the honour of your presence as their children unite in sacred matrimony.</p>
+      <div class="family-block">
+        <h2 class="family-script-name">Gaurav Jagtap</h2>
+        <p class="family-relation">Son of Mrs. Suvarna &amp; Mr. Kailas Jagtap</p>
+      </div>
+      <p class="family-with">with</p>
+      <div class="family-block">
+        <h2 class="family-script-name">Dnyaneshwari Dhaktode</h2>
+        <p class="family-relation">Daughter of Mrs. Sangita &amp; Mr. Tukaram Dhaktode</p>
+      </div>
+    </section>
+
+    <section id="scratch-section" class="sky-section scratch-section reveal-on-scroll zoom-in" aria-labelledby="scratch-title">
+      <p class="section-eyebrow">A LITTLE SURPRISE</p>
+      <h2 id="scratch-title" class="section-script-heading">Save the date</h2>
+      <div class="scratch-card-wrapper">
+        <div id="scratch-container" class="scratch-container">
+          <div id="scratch-revealed-content" class="scratch-revealed-content">
+            <p class="revealed-day">SATURDAY</p>
+            <h3 class="revealed-day-num">20</h3>
+            <p class="revealed-month-year">FEBRUARY · 2027</p>
+            <p class="revealed-location">Shree Lawns, Amarapur</p>
+          </div>
+          <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Scratch to reveal the wedding date"></canvas>
+        </div>
+        <button type="button" id="scratch-fallback-btn" class="scratch-reveal-btn">Tap here to reveal instead</button>
+      </div>
+    </section>
+
+    <section id="countdown-section" class="sky-section countdown-section reveal-on-scroll fade-up" aria-labelledby="countdown-heading">
+      <p class="section-eyebrow">COUNTING DOWN</p>
+      <h2 id="countdown-heading" class="section-script-heading">Until we say “I do”</h2>
+      <div class="countdown-grid" role="timer" aria-live="polite">
+        <div class="countdown-tile"><span id="days" class="countdown-digit">00</span><span class="countdown-label">DAYS</span></div>
+        <div class="countdown-tile"><span id="hours" class="countdown-digit">00</span><span class="countdown-label">HOURS</span></div>
+        <div class="countdown-tile"><span id="minutes" class="countdown-digit">00</span><span class="countdown-label">MINUTES</span></div>
+        <div class="countdown-tile"><span id="seconds" class="countdown-digit">00</span><span class="countdown-label">SECONDS</span></div>
+      </div>
+      <p class="countdown-sub">Saturday · 20 February 2027 · Shree Lawns, Amarapur</p>
+    </section>
+
+    <section id="timeline-section" class="sky-section timeline-section reveal-on-scroll fade-up" aria-labelledby="timeline-heading">
+      <p class="section-eyebrow">JOIN US FOR</p>
+      <h2 id="timeline-heading" class="section-script-heading">The celebrations</h2>
+      <div id="events-list" class="events-list"></div>
+    </section>
+
+    <!-- Polaroid Couple Photo Gallery ("BIG DAY") -->
+    <section id="gallery-section" class="sky-section gallery-section reveal-on-scroll fade-up" aria-labelledby="gallery-heading">
+      <div class="gallery-header-group">
+        <p class="section-eyebrow">BIG DAY · OUR MOMENTS</p>
+        <h2 id="gallery-heading" class="section-script-heading">Before the big day</h2>
+        <div class="gold-diamond-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-diamond">◆</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+
+      <div class="polaroid-carousel-wrap">
+        <button type="button" class="gallery-nav-btn prev-btn" id="gallery-prev-btn" aria-label="Previous photo">‹</button>
+        <button type="button" class="gallery-nav-btn next-btn" id="gallery-next-btn" aria-label="Next photo">›</button>
+
+        <div id="polaroid-carousel" class="polaroid-carousel">
+          <div id="polaroid-track" class="polaroid-track">
+            <div class="polaroid-item active" data-index="0">
+              <div class="polaroid-frame tilt-left">
+                <div class="polaroid-photo-box">
+                  <img src="assets/couple-1.webp" alt="Gaurav and Dnyaneshwari portrait" class="polaroid-img" loading="lazy" decoding="async">
+                </div>
+                <p class="polaroid-caption">Together Forever</p>
+              </div>
+            </div>
+            <div class="polaroid-item" data-index="1">
+              <div class="polaroid-frame tilt-right">
+                <div class="polaroid-photo-box">
+                  <img src="assets/couple-2.webp" alt="Gaurav and Dnyaneshwari engagement portrait" class="polaroid-img" loading="lazy" decoding="async">
+                </div>
+                <p class="polaroid-caption">Sacred Union</p>
+              </div>
+            </div>
+            <div class="polaroid-item" data-index="2">
+              <div class="polaroid-frame tilt-left">
+                <div class="polaroid-photo-box">
+                  <img src="assets/image-21jgeh.jpg" alt="Kailash divine blessing portrait" class="polaroid-img" loading="lazy" decoding="async">
+                </div>
+                <p class="polaroid-caption">Kailash Blessings</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gallery-dots" class="gallery-dots" role="tablist" aria-label="Photo carousel navigation">
+          <button type="button" class="gallery-dot active" data-slide="0" aria-label="View photo 1"></button>
+          <button type="button" class="gallery-dot" data-slide="1" aria-label="View photo 2"></button>
+          <button type="button" class="gallery-dot" data-slide="2" aria-label="View photo 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="closing-section" class="sky-section closing-section reveal-on-scroll fade-up" aria-labelledby="blessings-heading">
+      <p class="section-eyebrow">WITH WARM REGARDS</p>
+      <h2 id="blessings-heading" class="section-script-heading">Seeking your blessings</h2>
+      <p class="family-prose">Your gracious presence &amp; blessings will make our day complete.</p>
+
+      <div class="blessings-box">
+        <button id="bless-couple-btn" class="pill-btn pill-btn-dark bless-btn" type="button">
+          <span aria-hidden="true">🌸</span> Shower Blessings &amp; Petals
+        </button>
+        <p class="blessing-counter-text">Over <strong id="blessing-count">108</strong> loved ones have blessed the couple</p>
+        <div id="blessing-toast" class="blessing-toast" role="status" aria-live="polite">
+          ✨ Your heartfelt blessings have been showered upon Gaurav &amp; Dnyaneshwari! 🙏
+        </div>
+      </div>
+
+      <div class="celebration-actions-row">
+        <a class="pill-btn pill-btn-dark" target="_blank" rel="noopener noreferrer"
+           href="https://api.whatsapp.com/send?text=%E0%A5%A5%20Shree%20Ganeshay%20Namah%20%E0%A5%A5%0ACordially%20inviting%20you%20with%20family%20to%20the%20wedding%20of%20Gaurav%20%26%20Dnyaneshwari!%0ADate%3A%20Saturday%2C%2020%20February%202027%20at%207%3A30%20PM%0AVenue%3A%20Shree%20Lawns%2C%20Amarapur%2C%20Shevgaon%0AMap%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FgVDaQR7MdFeU3Zi97">
+          💬 Share on WhatsApp
+        </a>
+        <a class="pill-btn pill-btn-outline" target="_blank" rel="noopener noreferrer"
+           href="https://maps.app.goo.gl/gVDaQR7MdFeU3Zi97">
+          📍 Venue Directions
+        </a>
+      </div>
+
+      <div class="rsvp-contacts-grid">
+        <div class="contact-card">
+          <span class="contact-title">GROOM'S FAMILY</span>
+          <strong class="contact-name">Mr. Kailas Jagtap</strong>
+          <a href="tel:+919876543210" class="btn-tel-pill">📞 +91 98765 43210</a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-title">BRIDE'S FAMILY</span>
+          <strong class="contact-name">Mr. Tukaram Dhaktode</strong>
+          <a href="tel:+919876543211" class="btn-tel-pill">📞 +91 98765 43211</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sky-footer reveal-on-scroll fade-up">
+      <div class="footer-arch-art">
+        <img src="assets/image-1jaxjx.jpg" alt="" class="footer-foot-img" aria-hidden="true">
+        <img src="assets/hand-garland.png" alt="" class="footer-hand-img" aria-hidden="true">
+      </div>
+      <p class="footer-blessing">Har Har Mahadev. Your blessings will make our day complete.</p>
+      <p class="footer-script-names">Gaurav <span class="amp">&amp;</span> Dnyaneshwari</p>
+      <p class="footer-hashtag">#GAURAVWEDSDNYANESHWARI</p>
+      <p class="footer-credit">CRAFTED WITH LOVE · 20 FEBRUARY 2027</p>
+    </footer>
+
+  </main>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="photo-lightbox" class="photo-lightbox" role="dialog" aria-label="Photo viewer">
+    <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Couple moment">
+    <p class="lightbox-hint">Tap anywhere to close</p>
+  </div>
+
+  <script src="js/wedding-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

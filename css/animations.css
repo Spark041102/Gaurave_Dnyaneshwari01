@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Animations & Scroll Reveals
+   ========================================================================== */
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes eqBounce {
+  0%, 100% { height: 5px; }
+  50% { height: 16px; }
+}
+
+.seal-halo-glow {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+.intro-prompt-pill {
+  animation: floatSlow 2.6s ease-in-out infinite;
+}
+
+.music-equalizer-pill.is-playing .bar-1 { animation: eqBounce 0.75s ease-in-out infinite; }
+.music-equalizer-pill.is-playing .bar-2 { animation: eqBounce 0.62s ease-in-out 0.15s infinite; }
+.music-equalizer-pill.is-playing .bar-3 { animation: eqBounce 0.84s ease-in-out 0.3s infinite; }
+.music-equalizer-pill.is-playing .bar-4 { animation: eqBounce 0.68s ease-in-out 0.1s infinite; }
+
+/* Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.zoom-in {
+  transform: scale(0.95);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
